@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}Analytics — {{ profile.name }}{% endblock %}
+
+{% block content %}
+<div class="max-w-3xl mx-auto px-5 py-10">
+  <a href="{{ profile.get_absolute_url }}" class="text-sm text-gray-300 hover:underline">← Voltar ao perfil</a>
+  <h2 class="mt-2 text-2xl font-bold">Cliques (últimos 7 dias)</h2>
+
+  <!-- dados seguros para JS -->
+  {{ labels|json_script:"labels-json" }}
+  {{ data|json_script:"data-json" }}
+
+  <canvas id="chart" class="mt-6"></canvas>
+
+  <script>
+  (() => {
+    if (window.__analyticsInit) return;
+    window.__analyticsInit = true;
+
+    const chartLabels = JSON.parse(document.getElementById('labels-json').textContent);
+    const chartData   = JSON.parse(document.getElementById('data-json').textContent);
+
+    const ctx = document.getElementById('chart').getContext('2d');
+    new Chart(ctx, {
+      type: 'line',
+      data: {
+        labels: chartLabels,
+        datasets: [{
+          label: 'Cliques',
+          data: chartData,
+          fill: false,
+          tension: 0.25
+        }]
+      },
+      options: {
+        responsive: true,
+        scales: { y: { beginAtZero: true } },
+        plugins: { legend: { display: false } }
+      }
+    });
+  })();
+  </script>
+
+  <h3 class="mt-10 text-xl font-semibold">Top links</h3>
+  <ul class="mt-4 space-y-2">
+    {% for l in top_links %}
+      <li class="flex justify-between bg-gray-800/50 rounded-xl px-4 py-3">
+        <span>{{ l.title }}</span>
+        <span class="text-gray-300">{{ l.clicks }} cliques</span>
+      </li>
+    {% empty %}
+      <li class="text-gray-400">Sem cliques ainda.</li>
+    {% endfor %}
+  </ul>
+</div>
+{% endblock %}

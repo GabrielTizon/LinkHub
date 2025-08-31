@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% load form_extras %}
+
+{% block title %}Criar Perfil — LinkHub{% endblock %}
+
+{% block content %}
+<div class="max-w-2xl mx-auto px-5 py-10">
+  <h1 class="text-2xl font-extrabold">Criar Perfil</h1>
+
+  {% if form.errors %}
+    <div class="mt-4 p-4 rounded-xl border bg-red-900/20 border-red-500/30 text-red-200">
+      <strong>Ops!</strong> Corrija os campos destacados abaixo.
+      {% if form.non_field_errors %}
+        <ul class="mt-2 list-disc list-inside">
+          {% for e in form.non_field_errors %}<li>{{ e }}</li>{% endfor %}
+        </ul>
+      {% endif %}
+    </div>
+  {% endif %}
+
+  <form class="mt-6 card p-6 rounded-2xl border border-white/10 space-y-4"
+        method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+
+    <div class="grid sm:grid-cols-2 gap-4">
+      <div>
+        <label class="text-sm text-gray-300">Nome</label>
+        {{ form.name|add_class:"w-full mt-1 px-3 py-2 rounded-lg bg-black/30 border border-white/10" }}
+        {% if form.name.errors %}<p class="text-red-300 text-sm mt-1">{{ form.name.errors|striptags }}</p>{% endif %}
+      </div>
+      <div>
+        <label class="text-sm text-gray-300">Slug (@)</label>
+        {{ form.slug|add_class:"w-full mt-1 px-3 py-2 rounded-lg bg-black/30 border border-white/10" }}
+        <p class="text-xs text-gray-400 mt-1">Somente letras, números e hífen. Ex.: <code>gabs</code> ou <code>gabs-atleta</code></p>
+        {% if form.slug.errors %}<p class="text-red-300 text-sm mt-1">{{ form.slug.errors|striptags }}</p>{% endif %}
+      </div>
+    </div>
+
+    <div>
+      <label class="text-sm text-gray-300">Bio</label>
+      {{ form.bio|add_class:"w-full mt-1 px-3 py-2 rounded-lg bg-black/30 border border-white/10 min-h-[120px]" }}
+      {% if form.bio.errors %}<p class="text-red-300 text-sm mt-1">{{ form.bio.errors|striptags }}</p>{% endif %}
+    </div>
+
+    <div class="grid sm:grid-cols-2 gap-4">
+      <div>
+        <label class="text-sm text-gray-300">Avatar</label>
+        {{ form.avatar|add_class:"w-full mt-1 text-sm" }}
+        {% if form.avatar.errors %}<p class="text-red-300 text-sm mt-1">{{ form.avatar.errors|striptags }}</p>{% endif %}
+      </div>
+      <div>
+        <label class="text-sm text-gray-300">Cor do tema</label>
+        {{ form.theme_primary|add_class:"w-full mt-1 px-3 py-2 rounded-lg bg-black/30 border border-white/10" }}
+        {% if form.theme_primary.errors %}<p class="text-red-300 text-sm mt-1">{{ form.theme_primary.errors|striptags }}</p>{% endif %}
+      </div>
+    </div>
+
+    <div class="grid sm:grid-cols-3 gap-4">
+      <div>
+        <label class="text-sm text-gray-300">Tema</label>
+        {{ form.theme|add_class:"w-full mt-1 px-3 py-2 rounded-lg bg-black/30 border border-white/10" }}
+        {% if form.theme.errors %}<p class="text-red-300 text-sm mt-1">{{ form.theme.errors|striptags }}</p>{% endif %}
+      </div>
+      <div>
+        <label class="text-sm text-gray-300">Instagram</label>
+        {{ form.instagram|add_class:"w-full mt-1 px-3 py-2 rounded-lg bg-black/30 border border-white/10" }}
+        {% if form.instagram.errors %}<p class="text-red-300 text-sm mt-1">{{ form.instagram.errors|striptags }}</p>{% endif %}
+      </div>
+      <div>
+        <label class="text-sm text-gray-300">YouTube</label>
+        {{ form.youtube|add_class:"w-full mt-1 px-3 py-2 rounded-lg bg-black/30 border border-white/10" }}
+        {% if form.youtube.errors %}<p class="text-red-300 text-sm mt-1">{{ form.youtube.errors|striptags }}</p>{% endif %}
+      </div>
+      <div>
+        <label class="text-sm text-gray-300">WhatsApp</label>
+        {{ form.whatsapp|add_class:"w-full mt-1 px-3 py-2 rounded-lg bg-black/30 border border-white/10" }}
+        {% if form.whatsapp.errors %}<p class="text-red-300 text-sm mt-1">{{ form.whatsapp.errors|striptags }}</p>{% endif %}
+      </div>
+    </div>
+
+    <div class="flex items-center gap-3 pt-2">
+      <button class="px-5 py-2 rounded-xl font-bold" style="background: var(--theme); color:#0b0f17">
+        Salvar
+      </button>
+      <a href="/" class="text-sm text-gray-300 hover:underline">Cancelar</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

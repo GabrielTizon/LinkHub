@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% load form_extras %}
+
+{% block title %}Adicionar Link — {{ profile.name }}{% endblock %}
+
+{% block content %}
+<div class="max-w-2xl mx-auto px-5 py-10">
+  <h1 class="text-2xl font-extrabold">Adicionar Link</h1>
+
+  <form class="mt-6 card p-6 rounded-2xl border border-white/10 space-y-4"
+        method="post">
+    {% csrf_token %}
+    <div>
+      <label class="text-sm text-gray-300">Título</label>
+      {{ form.title|add_class:"w-full mt-1 px-3 py-2 rounded-lg bg-black/30 border border-white/10" }}
+    </div>
+    <div>
+      <label class="text-sm text-gray-300">URL (https://...)</label>
+      {{ form.url|add_class:"w-full mt-1 px-3 py-2 rounded-lg bg-black/30 border border-white/10" }}
+    </div>
+    <div>
+      <label class="text-sm text-gray-300">Ordem</label>
+      {{ form.order|add_class:"w-full mt-1 px-3 py-2 rounded-lg bg-black/30 border border-white/10" }}
+      <p class="text-xs text-gray-400 mt-1">Use números: 1, 2, 3…</p>
+    </div>
+
+    <div class="flex items-center gap-3 pt-2">
+      <button class="px-5 py-2 rounded-xl font-bold"
+              style="background: var(--theme); color:#0b0f17">
+        Salvar
+      </button>
+      <a href="{{ profile.get_absolute_url }}{% if request.GET.theme %}?theme={{ request.GET.theme }}{% endif %}"
+         class="text-sm text-gray-300 hover:underline">Cancelar</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

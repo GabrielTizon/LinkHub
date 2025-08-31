@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block title %}{{ profile.name }} — LinkHub{% endblock %}
+
+{% block content %}
+<div class="max-w-md mx-auto px-5 py-10 text-center card">
+  <!-- Avatar -->
+  <div class="mx-auto h-28 w-28 rounded-full avatar-ring overflow-hidden">
+    {% if profile.avatar %}
+      <img src="{{ profile.avatar.url }}" class="h-full w-full object-cover" />
+    {% else %}
+      <div class="h-full w-full bg-gray-700 flex items-center justify-center text-4xl">
+        {{ profile.name|first }}
+      </div>
+    {% endif %}
+  </div>
+
+  <!-- Nome + bio -->
+  <h1 class="mt-4 text-2xl font-extrabold">{{ profile.name }}</h1>
+  {% if profile.bio %}
+    <p class="mt-2 text-gray-300 whitespace-pre-line">{{ profile.bio }}</p>
+  {% endif %}
+
+  <!-- Links -->
+  <div class="mt-6 space-y-3">
+    {% for link in links %}
+      <a href="{% url 'redirect-link' link.id %}" class="btn-link">
+        {{ link.title }}
+      </a>
+      {% if request.GET.edit %}
+        <div class="flex justify-end gap-2 text-xs mt-1">
+          <a class="theme-pill" href="{% url 'link-move' profile.slug link.id 'up' %}?edit=1">↑</a>
+          <a class="theme-pill" href="{% url 'link-move' profile.slug link.id 'down' %}?edit=1">↓</a>
+        </div>
+      {% endif %}
+    {% empty %}
+      <p class="text-gray-400">Sem links ainda.</p>
+    {% endfor %}
+  </div>
+
+  <!-- Ação: adicionar link -->
+  <div class="mt-4">
+    <a href="{% url 'link-create' profile.slug %}" class="inline-block theme-pill">+ Adicionar link</a>
+  </div>
+
+  <!-- Sociais + utilidades -->
+  <div class="mt-6 flex flex-wrap items-center justify-center gap-4 text-sm text-gray-300">
+    {% if profile.instagram %}<a class="hover:underline" href="{{ profile.instagram }}" target="_blank">Instagram</a>{% endif %}
+    {% if profile.youtube %}<a class="hover:underline" href="{{ profile.youtube }}" target="_blank">YouTube</a>{% endif %}
+    {% if profile.whatsapp %}<a class="hover:underline" href="{{ profile.whatsapp }}" target="_blank">WhatsApp</a>{% endif %}
+    <a class="hover:underline" href="{% url 'analytics' profile.slug %}">Analytics</a>
+    <a class="hover:underline" href="{% url 'profile-qr' profile.slug %}">QR</a>
+  </div>
+
+  <!-- Seletor de tema (salva no banco) -->
+  <div class="mt-6 flex items-center justify-center gap-2 text-gray-300">
+    <span class="text-xs opacity-70">Tema:</span>
+    <a href="?set_theme=neon" class="theme-pill">Neon</a>
+    <a href="?set_theme=glass" class="theme-pill">Vidro fosco</a>
+    <a href="?set_theme=minimal" class="theme-pill">Minimal</a>
+  </div>
+
+  <!-- toggle de edição -->
+  <div class="mt-2">
+    {% if request.GET.edit %}
+      <a href="{{ profile.get_absolute_url }}" class="theme-pill">Sair edição</a>
+    {% else %}
+      <a href="{{ profile.get_absolute_url }}?edit=1" class="theme-pill">Editar ordem</a>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

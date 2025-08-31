@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}LinkHub{% endblock %}</title>
+
+  <!-- Tailwind (CDN) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Chart.js (CDN) -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <style>
+    /* cor de destaque vinda do perfil (fallback roxo) */
+    :root { --theme: {{ profile.theme_primary|default:'#9333ea' }}; }
+    body { transition: background .3s ease, color .3s ease; }
+
+    /* ---------- Temas ---------- */
+    /* NEON (default) */
+    body.theme-neon {
+      background:
+        radial-gradient(1200px 600px at 20% -10%, rgba(147,51,234,.35), transparent 60%),
+        radial-gradient(900px 500px at 90% 10%, rgba(14,165,233,.25), transparent 60%),
+        #0b0f17;
+      color: #e5e7eb;
+    }
+    body.theme-neon .card { background: transparent; }
+    body.theme-neon .btn-link {
+      background: linear-gradient(135deg, var(--theme), #0ea5e9);
+      box-shadow: 0 8px 24px rgba(147,51,234,.35), 0 0 24px rgba(14,165,233,.25) inset;
+      color: #fff; border: 0;
+    }
+    body.theme-neon .avatar-ring {
+      box-shadow: 0 0 0 4px rgba(147,51,234,.35), 0 0 24px rgba(147,51,234,.35);
+      border: 4px solid var(--theme);
+    }
+
+    /* VIDRO FOSCO */
+    body.theme-glass {
+      background: linear-gradient(180deg, #0b0f17 0%, #0b0f17 40%, #0a0e16 100%);
+      color: #e5e7eb;
+    }
+    body.theme-glass .card {
+      background: rgba(255,255,255,.06);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,.15);
+      border-radius: 18px;
+    }
+    body.theme-glass .btn-link {
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.15);
+      color: #e5e7eb;
+    }
+    body.theme-glass .btn-link:hover { background: rgba(255,255,255,.12); }
+    body.theme-glass .avatar-ring { border: 4px solid var(--theme); }
+
+    /* MINIMAL (dark clean) */
+    body.theme-minimal { background: #0b1220; color: #e5e7eb; }
+    body.theme-minimal .card { background: transparent; }
+    body.theme-minimal .btn-link {
+      background: var(--theme); color: #0b0f17; font-weight: 600; border: 0;
+    }
+    body.theme-minimal .btn-link:hover { filter: brightness(0.95); }
+    body.theme-minimal .avatar-ring { border: 4px solid var(--theme); }
+
+    /* utilitários compartilhados */
+    .btn-link {
+      display: block; width: 100%;
+      padding: .85rem 1.25rem; border-radius: 1rem;
+      transition: transform .12s ease, box-shadow .2s ease, background .2s ease, filter .2s ease;
+    }
+    .btn-link:hover { transform: scale(1.01); }
+    .theme-pill {
+      padding: .25rem .6rem; border-radius: 9999px;
+      border: 1px solid rgba(255,255,255,.15); font-size: .75rem; opacity: .85;
+    }
+    .theme-pill:hover { opacity: 1; }
+  </style>
+
+  {% if profile %}
+    <!-- OpenGraph / Twitter (sem chamar funções no template) -->
+    <meta property="og:title" content="{{ profile.name }} — LinkHub">
+    <meta property="og:description" content="{{ profile.bio|striptags|truncatechars:150 }}">
+    {% if profile.avatar %}
+      <meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}{{ profile.avatar.url }}">
+    {% endif %}
+    <meta property="og:url" content="{{ request.scheme }}://{{ request.get_host }}{{ profile.get_absolute_url }}">
+    <meta name="twitter:card" content="summary_large_image">
+  {% endif %}
+</head>
+
+<body class="min-h-screen {% if profile and profile.theme %}theme-{{ profile.theme }}{% else %}theme-neon{% endif %}">
+  <!-- NAV -->
+  <header class="sticky top-0 z-50 bg-black/40 backdrop-blur supports-[backdrop-filter]:bg-black/40">
+    <nav class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between">
+      <a href="/" class="font-extrabold text-lg">LinkHub</a>
+      <div class="flex items-center gap-3 text-sm">
+        <a class="hover:underline" href="/">Home</a>
+        <a class="hover:underline" href="/create/">Criar perfil</a>
+        {% if profile %}
+          <a class="hover:underline" href="{{ profile.get_absolute_url }}">Perfil</a>
+          <a class="hover:underline" href="{% url 'analytics' profile.slug %}">Analytics</a>
+        {% endif %}
+      </div>
+    </nav>
+  </header>
+
+  {% block content %}{% endblock %}
+</body>
+</html>
